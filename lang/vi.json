@@ -1,0 +1,97 @@
+{
+    "meta": {
+        "title": "Trắc nghiệm đánh giá nguy cơ tiểu đường",
+        "description": "Làm bài trắc nghiệm ngắn theo tiêu chuẩn ADA để đánh giá mức nguy cơ tiểu đường và biết bạn có cần đi khám hay không."
+    },
+    "language": {
+        "label": "Ngôn ngữ",
+        "loadError": "Không thể tải tệp ngôn ngữ."
+    },
+    "buttons": {
+        "continue": "Tiếp tục",
+        "back": "Quay lại",
+        "retry": "Làm lại"
+    },
+    "bmi": {
+        "units": "Đơn vị",
+        "metric": {
+            "label": "Hệ mét",
+            "height": "Chiều cao (cm)",
+            "weight": "Cân nặng (kg)"
+        },
+        "imperial": {
+            "label": "Hệ Anh",
+            "feet": "Chiều cao (ft)",
+            "inches": "Chiều cao (in)",
+            "weight": "Cân nặng (lb)"
+        },
+        "error": "Vui lòng nhập giá trị hợp lệ"
+    },
+    "result": {
+        "title": "Kết quả đánh giá",
+        "message": "Lưu ý: Đây là đánh giá nguy cơ theo tiêu chuẩn ADA. Điểm từ 5 trở lên cho thấy nguy cơ lâm sàng cần được bác sĩ theo dõi."
+    },
+    "levels": ["Nguy cơ thấp", "Nguy cơ trung bình", "Nguy cơ cao"],
+    "table": {
+        "caption": "Mức nguy cơ theo điểm",
+        "risk": "Mức nguy cơ",
+        "score": "Điểm"
+    },
+    "questions": [
+        {
+            "q": "Giới tính của bạn là gì?",
+            "key": "sex",
+            "a": [
+                { "t": "Nam", "s": 1, "id": "male" },
+                { "t": "Nữ", "s": 0, "id": "female" }
+            ]
+        },
+        {
+            "q": "Bạn bao nhiêu tuổi?",
+            "key": "age",
+            "a": [
+                { "t": "Dưới 40", "s": 0 },
+                { "t": "40 - 49", "s": 1 },
+                { "t": "50 - 59", "s": 2 },
+                { "t": "Từ 60 trở lên", "s": 3 }
+            ]
+        },
+        {
+            "q": "Bạn đã bao giờ được chẩn đoán mắc tiểu đường thai kỳ chưa?",
+            "key": "gest",
+            "a": [
+                { "t": "Có", "s": 1 },
+                { "t": "Không", "s": 0 }
+            ]
+        },
+        {
+            "q": "Gia đình bạn (cha mẹ hoặc anh chị em ruột) có ai mắc tiểu đường không?",
+            "key": "family",
+            "a": [
+                { "t": "Có", "s": 1 },
+                { "t": "Không", "s": 0 }
+            ]
+        },
+        {
+            "q": "Bạn đã bao giờ được thông báo là bị cao huyết áp chưa?",
+            "key": "pressure",
+            "a": [
+                { "t": "Có", "s": 1 },
+                { "t": "Không", "s": 0 }
+            ]
+        },
+        {
+            "q": "Bạn có thường xuyên vận động thể chất không?",
+            "key": "sport",
+            "a": [
+                { "t": "Có", "s": 0 },
+                { "t": "Không", "s": 1 }
+            ]
+        },
+        {
+            "q": "Nhập chiều cao và cân nặng để đánh giá nguy cơ theo BMI",
+            "key": "weight",
+            "isBMI": true
+        }
+    ]
+}

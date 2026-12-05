@@ -1,0 +1,97 @@
+{
+    "meta": {
+        "title": "Test de riesgo de diabetes",
+        "description": "Haz este breve test de riesgo de diabetes basado en los criterios de la ADA para evaluar tu nivel de riesgo y saber si necesitas seguimiento médico."
+    },
+    "language": {
+        "label": "Idioma",
+        "loadError": "No se pudo cargar el archivo de idioma."
+    },
+    "buttons": {
+        "continue": "Continuar",
+        "back": "Atrás",
+        "retry": "Reiniciar el test"
+    },
+    "bmi": {
+        "units": "Unidades",
+        "metric": {
+            "label": "Métrico",
+            "height": "Altura (cm)",
+            "weight": "Peso (kg)"
+        },
+        "imperial": {
+            "label": "Imperial",
+            "feet": "Altura (ft)",
+            "inches": "Altura (in)",
+            "weight": "Peso (lb)"
+        },
+        "error": "Introduce valores válidos"
+    },
+    "result": {
+        "title": "Resultado de la evaluación",
+        "message": "Nota: esta es una evaluación de riesgo basada en los criterios de la ADA. Una puntuación de 5 o más indica un riesgo clínico que requiere seguimiento médico."
+    },
+    "levels": ["Riesgo bajo", "Riesgo moderado", "Riesgo alto"],
+    "table": {
+        "caption": "Niveles de riesgo según la puntuación",
+        "risk": "Nivel de riesgo",
+        "score": "Puntuación"
+    },
+    "questions": [
+        {
+            "q": "¿Cuál es tu sexo?",
+            "key": "sex",
+            "a": [
+                { "t": "Hombre", "s": 1, "id": "male" },
+                { "t": "Mujer", "s": 0, "id": "female" }
+            ]
+        },
+        {
+            "q": "¿Cuántos años tienes?",
+            "key": "age",
+            "a": [
+                { "t": "Menos de 40", "s": 0 },
+                { "t": "40 - 49", "s": 1 },
+                { "t": "50 - 59", "s": 2 },
+                { "t": "60 o más", "s": 3 }
+            ]
+        },
+        {
+            "q": "¿Alguna vez te han diagnosticado diabetes gestacional?",
+            "key": "gest",
+            "a": [
+                { "t": "Sí", "s": 1 },
+                { "t": "No", "s": 0 }
+            ]
+        },
+        {
+            "q": "¿Tienes antecedentes familiares de diabetes (padres o hermanos)?",
+            "key": "family",
+            "a": [
+                { "t": "Sí", "s": 1 },
+                { "t": "No", "s": 0 }
+            ]
+        },
+        {
+            "q": "¿Alguna vez te han dicho que tienes la presión arterial alta?",
+            "key": "pressure",
+            "a": [
+                { "t": "Sí", "s": 1 },
+                { "t": "No", "s": 0 }
+            ]
+        },
+        {
+            "q": "¿Realizas actividad física?",
+            "key": "sport",
+            "a": [
+                { "t": "Sí", "s": 0 },
+                { "t": "No", "s": 1 }
+            ]
+        },
+        {
+            "q": "Introduce tu altura y peso para calcular el riesgo según el IMC",
+            "key": "weight",
+            "isBMI": true
+        }
+    ]
+}

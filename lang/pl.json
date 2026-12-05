@@ -1,0 +1,97 @@
+{
+    "meta": {
+        "title": "Test oceny ryzyka cukrzycy",
+        "description": "Rozwiąż krótki test oparty na standardach ADA, aby ocenić ryzyko cukrzycy i dowiedzieć się, czy potrzebujesz konsultacji lekarskiej."
+    },
+    "language": {
+        "label": "Język",
+        "loadError": "Nie udało się wczytać pliku językowego."
+    },
+    "buttons": {
+        "continue": "Dalej",
+        "back": "Wstecz",
+        "retry": "Rozpocznij od nowa"
+    },
+    "bmi": {
+        "units": "Jednostki",
+        "metric": {
+            "label": "Metryczne",
+            "height": "Wzrost (cm)",
+            "weight": "Waga (kg)"
+        },
+        "imperial": {
+            "label": "Imperialne",
+            "feet": "Wzrost (ft)",
+            "inches": "Wzrost (in)",
+            "weight": "Waga (lb)"
+        },
+        "error": "Wprowadź prawidłowe wartości"
+    },
+    "result": {
+        "title": "Wynik oceny",
+        "message": "Uwaga: to ocena ryzyka oparta na standardach ADA. Wynik 5 lub wyższy oznacza ryzyko kliniczne wymagające konsultacji lekarskiej."
+    },
+    "levels": ["Niskie ryzyko", "Umiarkowane ryzyko", "Wysokie ryzyko"],
+    "table": {
+        "caption": "Poziomy ryzyka według punktacji",
+        "risk": "Poziom ryzyka",
+        "score": "Punkty"
+    },
+    "questions": [
+        {
+            "q": "Jaka jest Twoja płeć?",
+            "key": "sex",
+            "a": [
+                { "t": "Mężczyzna", "s": 1, "id": "male" },
+                { "t": "Kobieta", "s": 0, "id": "female" }
+            ]
+        },
+        {
+            "q": "Ile masz lat?",
+            "key": "age",
+            "a": [
+                { "t": "Poniżej 40", "s": 0 },
+                { "t": "40 - 49", "s": 1 },
+                { "t": "50 - 59", "s": 2 },
+                { "t": "60 lub więcej", "s": 3 }
+            ]
+        },
+        {
+            "q": "Czy kiedykolwiek rozpoznano u Ciebie cukrzycę ciążową?",
+            "key": "gest",
+            "a": [
+                { "t": "Tak", "s": 1 },
+                { "t": "Nie", "s": 0 }
+            ]
+        },
+        {
+            "q": "Czy w Twojej rodzinie występuje cukrzyca (rodzice lub rodzeństwo)?",
+            "key": "family",
+            "a": [
+                { "t": "Tak", "s": 1 },
+                { "t": "Nie", "s": 0 }
+            ]
+        },
+        {
+            "q": "Czy kiedykolwiek stwierdzono u Ciebie wysokie ciśnienie krwi?",
+            "key": "pressure",
+            "a": [
+                { "t": "Tak", "s": 1 },
+                { "t": "Nie", "s": 0 }
+            ]
+        },
+        {
+            "q": "Czy jesteś aktywny(-a) fizycznie?",
+            "key": "sport",
+            "a": [
+                { "t": "Tak", "s": 0 },
+                { "t": "Nie", "s": 1 }
+            ]
+        },
+        {
+            "q": "Podaj wzrost i wagę, aby ocenić ryzyko na podstawie BMI",
+            "key": "weight",
+            "isBMI": true
+        }
+    ]
+}

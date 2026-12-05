@@ -7,8 +7,10 @@ let currentIdx = 0;
 let scoreHistory = [];
 let userSex = null;
 let finished = false;
+let unitSystem = "metric";
+const bmiDraft = {};
 
-const DEFAULT_LANG = "en";
+const DEFAULT_LANG = "en-US";
 const FALLBACK_TITLE = "Diabetes Risk Assessment Quiz";
 const langCache = {};
 let switchId = 0;
@@ -54,13 +56,13 @@ function applyLanguage(code, data) {
     document.documentElement.lang = code;
     document.documentElement.dir = meta?.dir ?? "ltr";
 
-    document.title = data.metaTitle || data.appName || FALLBACK_TITLE;
-    const desc = data.metaDescription || data.appDescription;
+    document.title = data.meta?.title || FALLBACK_TITLE;
+    const desc = data.meta?.description;
     if (desc) document.getElementById("meta-desc")?.setAttribute("content", desc);
 
     const select = document.getElementById("lang-select");
     select.value = code;
-    select.setAttribute("aria-label", data.langLabel || "Language");
+    select.setAttribute("aria-label", data.language?.label || "Language");
 }
 
 async function switchLanguage(code) {
@@ -72,7 +74,7 @@ async function switchLanguage(code) {
         data = await getLang(code);
     } catch (e) {
         console.error(e);
-        alert(langData?.loadError || "Could not load language file.");
+        alert(langData?.language?.loadError || "Could not load language file.");
         document.getElementById("lang-select").value = langCode;
         return;
     }
@@ -90,13 +92,7 @@ function rerender() {
         showFinal();
         return;
     }
-    const h = document.getElementById("h-input")?.value;
-    const w = document.getElementById("w-input")?.value;
-
     loadStep({ quiet: true });
-
-    if (h) document.getElementById("h-input").value = h;
-    if (w) document.getElementById("w-input").value = w;
 }
 
 async function init() {
@@ -165,13 +161,7 @@ function loadStep({ quiet = false } = {}) {
     `;
 
     if (data.isBMI) {
-        innerHTML += `
-            <div class="button-group">
-                <input type="number" id="h-input" class="input-field" placeholder="${langData.hPlace}" aria-label="${langData.hPlace}">
-                <input type="number" id="w-input" class="input-field" placeholder="${langData.wPlace}" aria-label="${langData.wPlace}">
-                <button onclick="handleBMIScore()" style="background:var(--primary); color:white; border:none;">${langData.continue}</button>
-            </div>
-        `;
+        innerHTML += buildBMIForm();
     } else {
         innerHTML += `<div class="button-group">`;
         data.a.forEach((ans) => {
@@ -181,7 +171,7 @@ function loadStep({ quiet = false } = {}) {
         innerHTML += `</div>`;
     }
 
-    innerHTML += currentIdx > 0 ? `<button class="back-btn" onclick="goBack()">${langData.back}</button>` : "";
+    innerHTML += currentIdx > 0 ? `<button class="back-btn" onclick="goBack()">${langData.buttons.back}</button>` : "";
     content.innerHTML = innerHTML;
 
     const progress = (currentIdx / langData.questions.length) * 100;
@@ -192,17 +182,68 @@ function loadStep({ quiet = false } = {}) {
     if (!quiet) document.getElementById("step-title").focus();
 }
 
+function buildBMIForm() {
+    const { units, metric, imperial } = langData.bmi;
+
+    const tab = (unit, label) =>
+        `<button type="button" class="unit-tab" data-unit="${unit}" aria-pressed="${unit === unitSystem}" onclick="setUnit('${unit}')">${label}</button>`;
+
+    const input = (id, label) =>
+        `<input type="number" min="0" inputmode="decimal" id="${id}" class="input-field" placeholder="${label}" aria-label="${label}" value="${bmiDraft[id] ?? ""}" oninput="bmiDraft[this.id] = this.value">`;
+
+    const fields =
+        unitSystem === "imperial"
+            ? `<div class="input-row">
+                   ${input("ft-input", imperial.feet)}
+                   ${input("in-input", imperial.inches)}
+               </div>
+               ${input("lb-input", imperial.weight)}`
+            : `${input("h-input", metric.height)}
+               ${input("w-input", metric.weight)}`;
+
+    return `
+        <div class="unit-tabs" role="group" aria-label="${units}">
+            ${tab("metric", metric.label)}
+            ${tab("imperial", imperial.label)}
+        </div>
+        <div class="button-group">
+            ${fields}
+            <button onclick="handleBMIScore()" style="background:var(--primary); color:white; border:none;">${langData.buttons.continue}</button>
+        </div>
+    `;
+}
+
+function setUnit(unit) {
+    if (unit === unitSystem) return;
+    unitSystem = unit;
+    loadStep({ quiet: true });
+    document.querySelector(`.unit-tab[data-unit="${unit}"]`).focus();
+}
+
+// Returns height in meters and weight in kilograms, whichever unit system is active.
+function readBMIInputs() {
+    const num = (id) => Number(document.getElementById(id).value);
+
+    if (unitSystem === "imperial") {
+        const ft = num("ft-input");
+        const inches = num("in-input"); // empty counts as 0
+        if (ft < 0 || inches < 0) return { h: 0, w: 0 };
+        return { h: (ft * 12 + inches) * 0.0254, w: num("lb-input") * 0.45359237 };
+    }
+
+    return { h: num("h-input") / 100, w: num("w-input") };
+}
+
 function handleSexClick(id, score) {
     userSex = id;
     next(score);
 }
 
 function handleBMIScore() {
-    const h = document.getElementById("h-input").value / 100;
-    const w = document.getElementById("w-input").value;
+    const { h, w } = readBMIInputs();
 
     if (!h || !w || h <= 0 || w <= 0 || h > 3 || w > 500) {
-        showError(langData.error);
+        showError(langData.bmi.error);
         return;
     }
 
@@ -252,11 +293,11 @@ function showFinal() {
 
     document.getElementById("content-area").innerHTML = `
         <div class="fade-in">
-            <h2>${langData.resTitle}: ${totalScore}</h2>
+            <h2>${langData.result.title}: ${totalScore}</h2>
             <div class="result-val ${level.css}">${status}</div>
             ${buildLevelsTable(level)}
-            <p style="line-height:1.6; color:var(--muted-text);">${langData.resMsg}</p>
-            <button onclick="location.reload()" style="margin-top:25px; background:var(--primary); color:white; border:none; width:100%">${langData.retry}</button>
+            <p style="line-height:1.6; color:var(--muted-text);">${langData.result.message}</p>
+            <button onclick="location.reload()" style="margin-top:25px; background:var(--primary); color:white; border:none; width:100%">${langData.buttons.retry}</button>
         </div>
     `;
 }
@@ -288,13 +329,13 @@ function buildLevelsTable(activeLevel) {
 
     return `
         <div class="levels">
-            <p class="levels-caption" id="levels-caption">${langData.tableCaption || "Risk levels by score"}</p>
+            <p class="levels-caption" id="levels-caption">${langData.table.caption}</p>
             <div class="levels-wrap">
                 <table class="levels-table" aria-labelledby="levels-caption">
                     <thead>
                         <tr>
-                            <th scope="col">${langData.tableRisk || "Risk level"}</th>
-                            <th scope="col">${langData.tableScore || "Score"}</th>
+                            <th scope="col">${langData.table.risk}</th>
+                            <th scope="col">${langData.table.score}</th>
                         </tr>
                     </thead>
                     <tbody>${body}</tbody>

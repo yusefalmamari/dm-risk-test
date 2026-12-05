@@ -1,0 +1,97 @@
+{
+    "meta": {
+        "title": "Diabetes-Risikotest",
+        "description": "Mit diesem kurzen Diabetes-Risikotest nach ADA-Standard schätzen Sie Ihr Risiko ein und erfahren, ob eine ärztliche Abklärung nötig ist."
+    },
+    "language": {
+        "label": "Sprache",
+        "loadError": "Die Sprachdatei konnte nicht geladen werden."
+    },
+    "buttons": {
+        "continue": "Weiter",
+        "back": "Zurück",
+        "retry": "Test neu starten"
+    },
+    "bmi": {
+        "units": "Einheiten",
+        "metric": {
+            "label": "Metrisch",
+            "height": "Größe (cm)",
+            "weight": "Gewicht (kg)"
+        },
+        "imperial": {
+            "label": "Imperial",
+            "feet": "Größe (ft)",
+            "inches": "Größe (in)",
+            "weight": "Gewicht (lb)"
+        },
+        "error": "Bitte geben Sie gültige Werte ein"
+    },
+    "result": {
+        "title": "Testergebnis",
+        "message": "Hinweis: Dies ist eine Risikoeinschätzung nach ADA-Standard. Ein Wert ab 5 Punkten weist auf ein klinisches Risiko hin, das ärztlich abgeklärt werden sollte."
+    },
+    "levels": ["Niedriges Risiko", "Mittleres Risiko", "Hohes Risiko"],
+    "table": {
+        "caption": "Risikostufen nach Punktzahl",
+        "risk": "Risikostufe",
+        "score": "Punkte"
+    },
+    "questions": [
+        {
+            "q": "Was ist Ihr Geschlecht?",
+            "key": "sex",
+            "a": [
+                { "t": "Männlich", "s": 1, "id": "male" },
+                { "t": "Weiblich", "s": 0, "id": "female" }
+            ]
+        },
+        {
+            "q": "Wie alt sind Sie?",
+            "key": "age",
+            "a": [
+                { "t": "Unter 40", "s": 0 },
+                { "t": "40 - 49", "s": 1 },
+                { "t": "50 - 59", "s": 2 },
+                { "t": "60 oder älter", "s": 3 }
+            ]
+        },
+        {
+            "q": "Wurde bei Ihnen jemals ein Schwangerschaftsdiabetes festgestellt?",
+            "key": "gest",
+            "a": [
+                { "t": "Ja", "s": 1 },
+                { "t": "Nein", "s": 0 }
+            ]
+        },
+        {
+            "q": "Gibt es Diabetes in Ihrer Familie (Eltern oder Geschwister)?",
+            "key": "family",
+            "a": [
+                { "t": "Ja", "s": 1 },
+                { "t": "Nein", "s": 0 }
+            ]
+        },
+        {
+            "q": "Wurde Ihnen jemals gesagt, dass Sie Bluthochdruck haben?",
+            "key": "pressure",
+            "a": [
+                { "t": "Ja", "s": 1 },
+                { "t": "Nein", "s": 0 }
+            ]
+        },
+        {
+            "q": "Sind Sie körperlich aktiv?",
+            "key": "sport",
+            "a": [
+                { "t": "Ja", "s": 0 },
+                { "t": "Nein", "s": 1 }
+            ]
+        },
+        {
+            "q": "Geben Sie Größe und Gewicht für das BMI-Risiko ein",
+            "key": "weight",
+            "isBMI": true
+        }
+    ]
+}

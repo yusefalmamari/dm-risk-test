@@ -1,0 +1,97 @@
+{
+    "meta": {
+        "title": "Test d’évaluation du risque de diabète",
+        "description": "Répondez à ce test rapide basé sur les critères de l’ADA pour évaluer votre risque de diabète et savoir si un suivi médical est nécessaire."
+    },
+    "language": {
+        "label": "Langue",
+        "loadError": "Impossible de charger le fichier de langue."
+    },
+    "buttons": {
+        "continue": "Continuer",
+        "back": "Retour",
+        "retry": "Recommencer le test"
+    },
+    "bmi": {
+        "units": "Unités",
+        "metric": {
+            "label": "Métrique",
+            "height": "Taille (cm)",
+            "weight": "Poids (kg)"
+        },
+        "imperial": {
+            "label": "Impérial",
+            "feet": "Taille (ft)",
+            "inches": "Taille (in)",
+            "weight": "Poids (lb)"
+        },
+        "error": "Veuillez saisir des valeurs valides"
+    },
+    "result": {
+        "title": "Résultat de l’évaluation",
+        "message": "Remarque : cette évaluation du risque est basée sur les critères de l’ADA. Un score de 5 ou plus indique un risque clinique nécessitant un suivi médical."
+    },
+    "levels": ["Risque faible", "Risque modéré", "Risque élevé"],
+    "table": {
+        "caption": "Niveaux de risque selon le score",
+        "risk": "Niveau de risque",
+        "score": "Score"
+    },
+    "questions": [
+        {
+            "q": "Quel est votre sexe ?",
+            "key": "sex",
+            "a": [
+                { "t": "Homme", "s": 1, "id": "male" },
+                { "t": "Femme", "s": 0, "id": "female" }
+            ]
+        },
+        {
+            "q": "Quel âge avez-vous ?",
+            "key": "age",
+            "a": [
+                { "t": "Moins de 40 ans", "s": 0 },
+                { "t": "40 - 49 ans", "s": 1 },
+                { "t": "50 - 59 ans", "s": 2 },
+                { "t": "60 ans ou plus", "s": 3 }
+            ]
+        },
+        {
+            "q": "Un diabète gestationnel vous a-t-il déjà été diagnostiqué ?",
+            "key": "gest",
+            "a": [
+                { "t": "Oui", "s": 1 },
+                { "t": "Non", "s": 0 }
+            ]
+        },
+        {
+            "q": "Avez-vous des antécédents familiaux de diabète (parents, frères ou sœurs) ?",
+            "key": "family",
+            "a": [
+                { "t": "Oui", "s": 1 },
+                { "t": "Non", "s": 0 }
+            ]
+        },
+        {
+            "q": "Vous a-t-on déjà dit que vous faisiez de l’hypertension ?",
+            "key": "pressure",
+            "a": [
+                { "t": "Oui", "s": 1 },
+                { "t": "Non", "s": 0 }
+            ]
+        },
+        {
+            "q": "Pratiquez-vous une activité physique ?",
+            "key": "sport",
+            "a": [
+                { "t": "Oui", "s": 0 },
+                { "t": "Non", "s": 1 }
+            ]
+        },
+        {
+            "q": "Saisissez votre taille et votre poids pour évaluer le risque lié à l’IMC",
+            "key": "weight",
+            "isBMI": true
+        }
+    ]
+}

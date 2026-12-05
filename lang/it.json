@@ -1,0 +1,97 @@
+{
+    "meta": {
+        "title": "Test di valutazione del rischio di diabete",
+        "description": "Fai questo breve test basato sugli standard ADA per valutare il tuo rischio di diabete e scoprire se hai bisogno di un controllo medico."
+    },
+    "language": {
+        "label": "Lingua",
+        "loadError": "Impossibile caricare il file della lingua."
+    },
+    "buttons": {
+        "continue": "Continua",
+        "back": "Indietro",
+        "retry": "Ricomincia il test"
+    },
+    "bmi": {
+        "units": "Unità di misura",
+        "metric": {
+            "label": "Metrico",
+            "height": "Altezza (cm)",
+            "weight": "Peso (kg)"
+        },
+        "imperial": {
+            "label": "Imperiale",
+            "feet": "Altezza (ft)",
+            "inches": "Altezza (in)",
+            "weight": "Peso (lb)"
+        },
+        "error": "Inserisci valori validi"
+    },
+    "result": {
+        "title": "Risultato della valutazione",
+        "message": "Nota: questa è una valutazione del rischio basata sugli standard ADA. Un punteggio di 5 o più indica un rischio clinico che richiede un controllo medico."
+    },
+    "levels": ["Rischio basso", "Rischio moderato", "Rischio alto"],
+    "table": {
+        "caption": "Livelli di rischio in base al punteggio",
+        "risk": "Livello di rischio",
+        "score": "Punteggio"
+    },
+    "questions": [
+        {
+            "q": "Qual è il tuo sesso?",
+            "key": "sex",
+            "a": [
+                { "t": "Maschio", "s": 1, "id": "male" },
+                { "t": "Femmina", "s": 0, "id": "female" }
+            ]
+        },
+        {
+            "q": "Quanti anni hai?",
+            "key": "age",
+            "a": [
+                { "t": "Meno di 40", "s": 0 },
+                { "t": "40 - 49", "s": 1 },
+                { "t": "50 - 59", "s": 2 },
+                { "t": "60 o più", "s": 3 }
+            ]
+        },
+        {
+            "q": "Ti è mai stato diagnosticato il diabete gestazionale?",
+            "key": "gest",
+            "a": [
+                { "t": "Sì", "s": 1 },
+                { "t": "No", "s": 0 }
+            ]
+        },
+        {
+            "q": "Hai familiarità per il diabete (genitori, fratelli o sorelle)?",
+            "key": "family",
+            "a": [
+                { "t": "Sì", "s": 1 },
+                { "t": "No", "s": 0 }
+            ]
+        },
+        {
+            "q": "Ti hanno mai detto che hai la pressione alta?",
+            "key": "pressure",
+            "a": [
+                { "t": "Sì", "s": 1 },
+                { "t": "No", "s": 0 }
+            ]
+        },
+        {
+            "q": "Fai attività fisica?",
+            "key": "sport",
+            "a": [
+                { "t": "Sì", "s": 0 },
+                { "t": "No", "s": 1 }
+            ]
+        },
+        {
+            "q": "Inserisci altezza e peso per valutare il rischio in base all’IMC",
+            "key": "weight",
+            "isBMI": true
+        }
+    ]
+}

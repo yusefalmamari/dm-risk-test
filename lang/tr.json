@@ -1,0 +1,97 @@
+{
+    "meta": {
+        "title": "Diyabet Risk Değerlendirme Testi",
+        "description": "ADA standartlarına dayalı bu kısa testle diyabet risk düzeyinizi değerlendirin ve doktor kontrolüne ihtiyacınız olup olmadığını öğrenin."
+    },
+    "language": {
+        "label": "Dil",
+        "loadError": "Dil dosyası yüklenemedi."
+    },
+    "buttons": {
+        "continue": "Devam",
+        "back": "Geri",
+        "retry": "Testi Yeniden Başlat"
+    },
+    "bmi": {
+        "units": "Birimler",
+        "metric": {
+            "label": "Metrik",
+            "height": "Boy (cm)",
+            "weight": "Kilo (kg)"
+        },
+        "imperial": {
+            "label": "İngiliz",
+            "feet": "Boy (ft)",
+            "inches": "Boy (inç)",
+            "weight": "Kilo (lb)"
+        },
+        "error": "Lütfen geçerli değerler girin"
+    },
+    "result": {
+        "title": "Değerlendirme Sonucu",
+        "message": "Not: Bu, ADA standartlarına dayalı bir risk değerlendirmesidir. 5 ve üzeri puan, doktor kontrolü gerektiren klinik bir riske işaret eder."
+    },
+    "levels": ["Düşük Risk", "Orta Risk", "Yüksek Risk"],
+    "table": {
+        "caption": "Puana göre risk düzeyleri",
+        "risk": "Risk düzeyi",
+        "score": "Puan"
+    },
+    "questions": [
+        {
+            "q": "Cinsiyetiniz nedir?",
+            "key": "sex",
+            "a": [
+                { "t": "Erkek", "s": 1, "id": "male" },
+                { "t": "Kadın", "s": 0, "id": "female" }
+            ]
+        },
+        {
+            "q": "Kaç yaşındasınız?",
+            "key": "age",
+            "a": [
+                { "t": "40 yaş altı", "s": 0 },
+                { "t": "40 - 49", "s": 1 },
+                { "t": "50 - 59", "s": 2 },
+                { "t": "60 yaş ve üzeri", "s": 3 }
+            ]
+        },
+        {
+            "q": "Size hiç gebelik diyabeti tanısı konuldu mu?",
+            "key": "gest",
+            "a": [
+                { "t": "Evet", "s": 1 },
+                { "t": "Hayır", "s": 0 }
+            ]
+        },
+        {
+            "q": "Ailenizde (anne, baba veya kardeşler) diyabet var mı?",
+            "key": "family",
+            "a": [
+                { "t": "Evet", "s": 1 },
+                { "t": "Hayır", "s": 0 }
+            ]
+        },
+        {
+            "q": "Size hiç yüksek tansiyonunuz olduğu söylendi mi?",
+            "key": "pressure",
+            "a": [
+                { "t": "Evet", "s": 1 },
+                { "t": "Hayır", "s": 0 }
+            ]
+        },
+        {
+            "q": "Fiziksel olarak aktif misiniz?",
+            "key": "sport",
+            "a": [
+                { "t": "Evet", "s": 0 },
+                { "t": "Hayır", "s": 1 }
+            ]
+        },
+        {
+            "q": "VKİ riski için boy ve kilonuzu girin",
+            "key": "weight",
+            "isBMI": true
+        }
+    ]
+}

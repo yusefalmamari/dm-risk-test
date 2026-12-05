@@ -1,0 +1,97 @@
+{
+    "meta": {
+        "title": "Diabetes-risicotest",
+        "description": "Doe deze korte diabetes-risicotest op basis van de ADA-richtlijnen om uw risiconiveau te bepalen en te zien of medische controle nodig is."
+    },
+    "language": {
+        "label": "Taal",
+        "loadError": "Het taalbestand kon niet worden geladen."
+    },
+    "buttons": {
+        "continue": "Doorgaan",
+        "back": "Terug",
+        "retry": "Test opnieuw starten"
+    },
+    "bmi": {
+        "units": "Eenheden",
+        "metric": {
+            "label": "Metrisch",
+            "height": "Lengte (cm)",
+            "weight": "Gewicht (kg)"
+        },
+        "imperial": {
+            "label": "Imperiaal",
+            "feet": "Lengte (ft)",
+            "inches": "Lengte (in)",
+            "weight": "Gewicht (lb)"
+        },
+        "error": "Voer geldige waarden in"
+    },
+    "result": {
+        "title": "Testresultaat",
+        "message": "Let op: dit is een risicobeoordeling op basis van de ADA-richtlijnen. Een score van 5 of hoger wijst op een klinisch risico waarvoor medische controle nodig is."
+    },
+    "levels": ["Laag risico", "Matig risico", "Hoog risico"],
+    "table": {
+        "caption": "Risiconiveaus per score",
+        "risk": "Risiconiveau",
+        "score": "Score"
+    },
+    "questions": [
+        {
+            "q": "Wat is uw geslacht?",
+            "key": "sex",
+            "a": [
+                { "t": "Man", "s": 1, "id": "male" },
+                { "t": "Vrouw", "s": 0, "id": "female" }
+            ]
+        },
+        {
+            "q": "Hoe oud bent u?",
+            "key": "age",
+            "a": [
+                { "t": "Jonger dan 40", "s": 0 },
+                { "t": "40 - 49", "s": 1 },
+                { "t": "50 - 59", "s": 2 },
+                { "t": "60 of ouder", "s": 3 }
+            ]
+        },
+        {
+            "q": "Is bij u ooit zwangerschapsdiabetes vastgesteld?",
+            "key": "gest",
+            "a": [
+                { "t": "Ja", "s": 1 },
+                { "t": "Nee", "s": 0 }
+            ]
+        },
+        {
+            "q": "Komt diabetes voor in uw familie (ouders, broers of zussen)?",
+            "key": "family",
+            "a": [
+                { "t": "Ja", "s": 1 },
+                { "t": "Nee", "s": 0 }
+            ]
+        },
+        {
+            "q": "Is u ooit verteld dat u een hoge bloeddruk heeft?",
+            "key": "pressure",
+            "a": [
+                { "t": "Ja", "s": 1 },
+                { "t": "Nee", "s": 0 }
+            ]
+        },
+        {
+            "q": "Bent u lichamelijk actief?",
+            "key": "sport",
+            "a": [
+                { "t": "Ja", "s": 0 },
+                { "t": "Nee", "s": 1 }
+            ]
+        },
+        {
+            "q": "Voer uw lengte en gewicht in voor het BMI-risico",
+            "key": "weight",
+            "isBMI": true
+        }
+    ]
+}

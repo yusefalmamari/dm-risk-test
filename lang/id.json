@@ -1,0 +1,97 @@
+{
+    "meta": {
+        "title": "Kuis Penilaian Risiko Diabetes",
+        "description": "Ikuti kuis singkat berbasis standar ADA ini untuk menilai tingkat risiko diabetes Anda dan mengetahui apakah Anda perlu pemeriksaan medis."
+    },
+    "language": {
+        "label": "Bahasa",
+        "loadError": "Berkas bahasa tidak dapat dimuat."
+    },
+    "buttons": {
+        "continue": "Lanjutkan",
+        "back": "Kembali",
+        "retry": "Ulangi Kuis"
+    },
+    "bmi": {
+        "units": "Satuan",
+        "metric": {
+            "label": "Metrik",
+            "height": "Tinggi badan (cm)",
+            "weight": "Berat badan (kg)"
+        },
+        "imperial": {
+            "label": "Imperial",
+            "feet": "Tinggi badan (ft)",
+            "inches": "Tinggi badan (in)",
+            "weight": "Berat badan (lb)"
+        },
+        "error": "Masukkan nilai yang valid"
+    },
+    "result": {
+        "title": "Hasil Penilaian",
+        "message": "Catatan: Ini adalah penilaian risiko berdasarkan standar ADA. Skor 5 atau lebih menunjukkan risiko klinis yang memerlukan pemeriksaan medis."
+    },
+    "levels": ["Risiko Rendah", "Risiko Sedang", "Risiko Tinggi"],
+    "table": {
+        "caption": "Tingkat risiko berdasarkan skor",
+        "risk": "Tingkat risiko",
+        "score": "Skor"
+    },
+    "questions": [
+        {
+            "q": "Apa jenis kelamin Anda?",
+            "key": "sex",
+            "a": [
+                { "t": "Laki-laki", "s": 1, "id": "male" },
+                { "t": "Perempuan", "s": 0, "id": "female" }
+            ]
+        },
+        {
+            "q": "Berapa usia Anda?",
+            "key": "age",
+            "a": [
+                { "t": "Di bawah 40", "s": 0 },
+                { "t": "40 - 49", "s": 1 },
+                { "t": "50 - 59", "s": 2 },
+                { "t": "60 atau lebih", "s": 3 }
+            ]
+        },
+        {
+            "q": "Pernahkah Anda didiagnosis menderita diabetes gestasional?",
+            "key": "gest",
+            "a": [
+                { "t": "Ya", "s": 1 },
+                { "t": "Tidak", "s": 0 }
+            ]
+        },
+        {
+            "q": "Apakah ada riwayat diabetes dalam keluarga (orang tua atau saudara kandung)?",
+            "key": "family",
+            "a": [
+                { "t": "Ya", "s": 1 },
+                { "t": "Tidak", "s": 0 }
+            ]
+        },
+        {
+            "q": "Pernahkah Anda diberi tahu bahwa Anda memiliki tekanan darah tinggi?",
+            "key": "pressure",
+            "a": [
+                { "t": "Ya", "s": 1 },
+                { "t": "Tidak", "s": 0 }
+            ]
+        },
+        {
+            "q": "Apakah Anda aktif secara fisik?",
+            "key": "sport",
+            "a": [
+                { "t": "Ya", "s": 0 },
+                { "t": "Tidak", "s": 1 }
+            ]
+        },
+        {
+            "q": "Masukkan tinggi dan berat badan untuk menilai risiko IMT",
+            "key": "weight",
+            "isBMI": true
+        }
+    ]
+}

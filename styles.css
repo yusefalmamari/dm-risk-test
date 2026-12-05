@@ -223,6 +223,45 @@ button:hover {
     cursor: pointer;
 }
 
+/* --- Unit Tabs (BMI step) --- */
+.unit-tabs {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    margin-bottom: 15px;
+    border: 2px solid var(--border);
+    border-radius: 16px;
+}
+
+.unit-tab {
+    flex: 1;
+    padding: 10px;
+    border-color: transparent;
+    border-radius: 10px;
+    background: transparent;
+    font-size: 14px;
+}
+
+.unit-tab:hover {
+    transform: none;
+}
+
+.unit-tab[aria-pressed="true"] {
+    background: var(--accent-bg);
+    border-color: var(--primary);
+}
+
+.input-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.input-row .input-field {
+    flex: 1 1 170px;
+    min-width: 0;
+}
+
 /* --- Results & Status Badges --- */
 .result-val {
     font-size: 1.8rem;

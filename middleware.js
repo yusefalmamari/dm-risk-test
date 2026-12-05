@@ -20,8 +20,8 @@ export const config = {
     matcher: ["/"],
 };
 
-const DEFAULT = "en";
-const FALLBACK_LANGUAGES = [{ code: "en", name: "English", dir: "ltr" }];
+const DEFAULT = "en-US";
+const FALLBACK_LANGUAGES = [{ code: "en-US", name: "English (US)", dir: "ltr" }];
 const FALLBACK_TITLE = "Diabetes Risk Assessment Quiz";
 const FALLBACK_DESCRIPTION =
     "Take this quick, ADA-standard-based diabetes risk assessment quiz to evaluate your risk level and find out if you need a medical follow-up.";
@@ -84,7 +84,7 @@ export default async function middleware(request) {
     const description = escapeHtml(strings.metaDescription || strings.appDescription || FALLBACK_DESCRIPTION);
 
     const html = (await htmlRes.text())
-        .replace('<html lang="en">', () => `<html lang="${locale}" dir="${dir}">`)
+        .replace('<html lang="en-US">', () => `<html lang="${locale}" dir="${dir}">`)
         .replace(/<title>.*?<\/title>/, () => `<title>${title}</title>`)
         .replace(
             /<meta\s+name="description"[^>]*>/,

@@ -1,0 +1,141 @@
+{
+    "meta": {
+        "title": "Questionário de Avaliação do Risco de Diabetes",
+        "description": "Responda a este questionário rápido, baseado nos critérios da ADA, para avaliar o seu nível de risco de diabetes e saber se precisa de acompanhamento médico."
+    },
+    "language": {
+        "label": "Idioma",
+        "loadError": "Não foi possível carregar o ficheiro de idioma."
+    },
+    "buttons": {
+        "continue": "Continuar",
+        "back": "Voltar",
+        "retry": "Reiniciar questionário"
+    },
+    "bmi": {
+        "units": "Unidades",
+        "metric": {
+            "label": "Métrico",
+            "height": "Altura (cm)",
+            "weight": "Peso (kg)"
+        },
+        "imperial": {
+            "label": "Imperial",
+            "feet": "Altura (ft)",
+            "inches": "Altura (in)",
+            "weight": "Peso (lb)"
+        },
+        "error": "Introduza valores válidos"
+    },
+    "result": {
+        "title": "Resultado da avaliação",
+        "message": "Nota: esta é uma avaliação de risco baseada nos critérios da ADA. Uma pontuação igual ou superior a 5 indica um risco clínico que requer acompanhamento médico."
+    },
+    "levels": ["Risco baixo", "Risco moderado", "Risco elevado"],
+    "table": {
+        "caption": "Níveis de risco por pontuação",
+        "risk": "Nível de risco",
+        "score": "Pontuação"
+    },
+    "questions": [
+        {
+            "q": "Qual é o seu sexo?",
+            "key": "sex",
+            "a": [
+                {
+                    "t": "Masculino",
+                    "s": 1,
+                    "id": "male"
+                },
+                {
+                    "t": "Feminino",
+                    "s": 0,
+                    "id": "female"
+                }
+            ]
+        },
+        {
+            "q": "Que idade tem?",
+            "key": "age",
+            "a": [
+                {
+                    "t": "Menos de 40 anos",
+                    "s": 0
+                },
+                {
+                    "t": "40 - 49 anos",
+                    "s": 1
+                },
+                {
+                    "t": "50 - 59 anos",
+                    "s": 2
+                },
+                {
+                    "t": "60 anos ou mais",
+                    "s": 3
+                }
+            ]
+        },
+        {
+            "q": "Alguma vez lhe foi diagnosticada diabetes gestacional?",
+            "key": "gest",
+            "a": [
+                {
+                    "t": "Sim",
+                    "s": 1
+                },
+                {
+                    "t": "Não",
+                    "s": 0
+                }
+            ]
+        },
+        {
+            "q": "Tem antecedentes familiares de diabetes (pais ou irmãos)?",
+            "key": "family",
+            "a": [
+                {
+                    "t": "Sim",
+                    "s": 1
+                },
+                {
+                    "t": "Não",
+                    "s": 0
+                }
+            ]
+        },
+        {
+            "q": "Alguma vez lhe disseram que tem a tensão arterial alta?",
+            "key": "pressure",
+            "a": [
+                {
+                    "t": "Sim",
+                    "s": 1
+                },
+                {
+                    "t": "Não",
+                    "s": 0
+                }
+            ]
+        },
+        {
+            "q": "Pratica atividade física?",
+            "key": "sport",
+            "a": [
+                {
+                    "t": "Sim",
+                    "s": 0
+                },
+                {
+                    "t": "Não",
+                    "s": 1
+                }
+            ]
+        },
+        {
+            "q": "Introduza a altura e o peso para avaliar o risco associado ao IMC",
+            "key": "weight",
+            "isBMI": true
+        }
+    ]
+}
